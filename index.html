@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>سونيك السريع 3D ⚡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Radial neon speed lines overlay at supersonic speed -->
+  <div id="speed-overlay"></div>
+
+  <!-- TITLE & STAGE SELECT SCREEN -->
+  <div id="title-overlay">
+    <div class="title-card">
+      <div class="title-header">
+        <span class="sonic-badge">⚡ 5 مراحل • جرافيكس وأصوات ومهام مختلفة ⚡</span>
+        <div id="gamepad-badge" class="gamepad-badge hidden">🎮 يد PS5 متصلة!</div>
+        <h1 class="game-title">سونيك السريع!</h1>
+      </div>
+
+      <!-- Interactive 5-Stage Picker (clicking previews 3D world + unique audio!) -->
+      <div id="stage-grid" class="stage-grid"></div>
+
+      <div class="title-actions-row">
+        <button id="play-btn" class="mega-play-btn">
+          <span id="play-btn-text">🚀 ابدأ المرحلة 1!</span>
+        </button>
+        <button id="race-btn" class="race-mode-btn">
+          <span>🏁 سباق الأصدقاء ▢</span>
+        </button>
+        <button id="free-world-btn" class="free-world-btn">
+          <span>🌍 العالم المفتوح (ماين كرافت) △</span>
+        </button>
+      </div>
+
+      <div class="controls-guide">
+        <div class="ctrl-pill"><span class="key">🕹️ / ⬅️➡️</span> يمين / يسار</div>
+        <div class="ctrl-pill"><span class="key">✕ / مسافة</span> قفز مزدوج</div>
+        <div class="ctrl-pill"><span class="key">▢ / ⬇️</span> دحرجة</div>
+        <div class="ctrl-pill"><span class="key">R2 / △</span> تيربو ⚡</div>
+        <div class="ctrl-pill"><span class="key">◯</span> رجوع للقائمة</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE CLEAR CELEBRATION OVERLAY -->
+  <div id="stage-clear-overlay" class="hidden">
+    <div class="clear-card">
+      <div class="stars-row">⭐⭐⭐</div>
+      <h2 id="clear-title" class="clear-title">🎉 أحسنت يا بطل! 🎉</h2>
+      <p id="clear-subtitle" class="clear-subtitle">أكملت المرحلة 1 بنجاح!</p>
+
+      <div class="clear-stats">
+        <div class="clear-stat"><span>🟡 الحلقات</span><strong id="clear-rings">0</strong></div>
+        <div class="clear-stat"><span>⭐ النقاط</span><strong id="clear-score">0</strong></div>
+      </div>
+
+      <div id="next-preview" class="next-preview"></div>
+
+      <div class="clear-actions">
+        <button id="next-stage-btn" class="mega-play-btn">🚀 المرحلة التالية!</button>
+        <div class="clear-sub-actions">
+          <button id="replay-stage-btn" class="secondary-btn">🔄 إعادة المرحلة</button>
+          <button id="stages-menu-btn" class="secondary-btn">🗺️ كل المراحل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-GAME KID-FRIENDLY HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-cluster">
+        <div class="stat-pill ring-pill">
+          <span class="icon">🟡</span>
+          <span id="rings-val" class="val">0</span>
+        </div>
+        <div class="stat-pill score-pill">
+          <span class="icon">⭐</span>
+          <span id="score-val" class="val">0</span>
+        </div>
+        <div class="stat-pill speed-pill">
+          <span class="icon">⚡</span>
+          <span id="speed-val" class="val">220 كم/س</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="zone-badge" class="zone-badge">المرحلة 1 • 🌴 التلال الخضراء</div>
+        <div class="mission-bar-wrap">
+          <div id="mission-fill" class="mission-fill"></div>
+          <span id="mission-label" class="mission-label">🟡 اجمع 30 حلقة ذهبية (0/30)</span>
+        </div>
+        <div class="super-bar-wrap">
+          <div id="super-fill" class="super-fill"></div>
+          <span id="super-label" class="super-label">⭐ سوبر سونيك: 0/30</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="map-btn" class="icon-btn" title="اختيار المرحلة">🗺️</button>
+        <button id="mute-btn" class="icon-btn" title="الصوت">🔊</button>
+        <button id="restart-btn" class="icon-btn" title="إعادة المرحلة">🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CELEBRATION / EVENT BANNER -->
+  <div id="banner-toast"></div>
+
+  <!-- MINECRAFT BUILD & DESTROY HOTBAR (Free World only!) -->
+  <div id="build-hotbar" class="hidden">
+    <div class="build-actions">
+      <button id="btn-place-block" class="build-action-btn place-btn">🧱 ابني (▢ / F)</button>
+      <button id="btn-break-block" class="build-action-btn break-btn">⛏️ كسّر (△ / L2 / G)</button>
+    </div>
+    <div id="hotbar-slots" class="hotbar-slots"></div>
+    <div class="hotbar-hint">L1 / R1 أو 1-6 لتبديل المكعب • 🧨 كسّر TNT للتفجير!</div>
+  </div>
+
+  <!-- BIG COLORFUL ON-SCREEN KID CONTROLS (works with mouse & touch!) -->
+  <div id="touch-controls" class="hidden">
+    <div class="pad-group">
+      <button id="btn-right" class="touch-btn dir-btn" aria-label="يمين">➡️</button>
+      <button id="btn-left" class="touch-btn dir-btn" aria-label="يسار">⬅️</button>
+    </div>
+    <div class="pad-group">
+      <button id="btn-boost" class="touch-btn boost-btn ready" aria-label="تيربو">⚡</button>
+      <button id="btn-roll" class="touch-btn roll-btn" aria-label="دحرجة">🌀</button>
+      <button id="btn-jump" class="touch-btn jump-btn" aria-label="قفز">⬆️</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
